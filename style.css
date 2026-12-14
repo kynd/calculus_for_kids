@@ -1,0 +1,110 @@
+/* Layout: one friendly reading column on graph paper; every idea = short text + one hands-on demo. */
+:root {
+  --bg: #f5f8fc;
+  --grid: #e2e9f2;
+  --surface: #ffffff;
+  --ink: #1b2433;
+  --muted: #5a6678;
+  --line: #d2dbe6;
+  --curve: #2459c4;
+  --accent: #e0612a;
+  --on-accent: #ffffff;
+  --green: #2e9a58;
+  --water: #3a8fd9;
+  --cookie: #d9a35b;
+  --fill: rgba(36, 89, 196, 0.18);
+  --t1: #7a4fd0;
+  --t2: #e0612a;
+  --t3: #2459c4;
+  --t4: #2e9a58;
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151d; --grid: #18202b; --surface: #161e29; --ink: #e8eef6; --muted: #9eabbc;
+    --line: #2b3746; --curve: #80a9f5; --accent: #f28a57; --on-accent: #1d1209; --green: #5cc987;
+    --water: #69aef0; --cookie: #c99550; --fill: rgba(128, 169, 245, 0.22);
+    --t1: #b294f0; --t2: #f28a57; --t3: #80a9f5; --t4: #5cc987;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151d; --grid: #18202b; --surface: #161e29; --ink: #e8eef6; --muted: #9eabbc;
+  --line: #2b3746; --curve: #80a9f5; --accent: #f28a57; --on-accent: #1d1209; --green: #5cc987;
+  --water: #69aef0; --cookie: #c99550; --fill: rgba(128, 169, 245, 0.22);
+  --t1: #b294f0; --t2: #f28a57; --t3: #80a9f5; --t4: #5cc987;
+  color-scheme: dark;
+}
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-block: 2.25rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 3rem;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 8vw, 3.4rem); }
+h2 { font-size: 1.65rem; }
+p { margin: 0; max-width: 62ch; }
+header { display: grid; gap: 0.9rem; }
+.lede { font-size: 1.3rem; color: var(--muted); }
+.tag {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--tc, var(--accent));
+}
+section { display: grid; gap: 0.9rem; }
+.takeaway { font-weight: 700; }
+.demo {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1rem; display: grid; gap: 0.75rem; min-width: 0;
+}
+.demo canvas { width: 100%; max-width: 100%; max-height: 360px; display: block; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+.controls label { font-weight: 800; font-size: 1rem; }
+.controls input[type="range"] { flex: 1 1 10rem; min-width: 0; accent-color: var(--accent); height: 1.6rem; }
+button {
+  font: inherit; font-weight: 800; font-size: 1rem; padding: 0.45rem 1.1rem; border-radius: 999px;
+  border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--accent); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--curve); outline-offset: 3px; }
+.readout { font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+.readout b { color: var(--accent); }
+a { color: var(--curve); }
+.more { font-weight: 800; text-decoration: none; justify-self: start; }
+.more:hover { text-decoration: underline; }
+.topnav a { font-weight: 800; text-decoration: none; }
+.pager {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  border-top: 2px solid var(--line); padding-top: 1.25rem; font-weight: 800;
+}
+.pager a { text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
+.map { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+.map a {
+  display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; border: 2px solid var(--tc);
+  color: var(--ink); font-weight: 800; text-decoration: none; font-size: 0.95rem;
+}
+.map a:hover { background: var(--tc); color: var(--surface); }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First Steps in Calculus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="wrap">
+  <header>
+    <p class="tag">Calculus for curious kids</p>
+    <h1>First Steps in Calculus</h1>
+    <p class="lede">Calculus is math about change. It helps us figure out how fast things change, and how much they add up to.</p>
+    <p>Scientists use it to fly rockets. Game makers use it to make things move smoothly. You can learn the big ideas without any hard formulas. There are four of them. Try each demo, then tap the link to explore more.</p>
+    <ul class="map">
+      <li><a href="limits.html" style="--tc: var(--t1)">1. Limits</a></li>
+      <li><a href="derivatives.html" style="--tc: var(--t2)">2. Derivatives</a></li>
+      <li><a href="integrals.html" style="--tc: var(--t3)">3. Integrals</a></li>
+      <li><a href="connection.html" style="--tc: var(--t4)">4. The Big Connection</a></li>
+    </ul>
+  </header>
+
+  <section style="--tc: var(--t1)">
+    <p class="tag">Big idea 1 · Limits</p>
+    <h2>Getting closer and closer</h2>
+    <p>A frog wants to reach a lily pad. Each jump goes halfway there. Will it ever land on the pad? Press the button and see.</p>
+    <div class="demo" data-demo="frog"></div>
+    <p>The distance gets closer and closer to 0. The number something gets closer to is called its <b>limit</b>.</p>
+    <a class="more" href="limits.html">Explore limits →</a>
+  </section>
+
+  <section style="--tc: var(--t2)">
+    <p class="tag">Big idea 2 · Derivatives</p>
+    <h2>How steep is it?</h2>
+    <p>Move the slider to walk along the hill. The orange line shows how steep the hill is right where you stand.</p>
+    <div class="demo" data-demo="hill"></div>
+    <p>How steep something is at one spot is called the <b>derivative</b>. It tells you how fast things are changing right now.</p>
+    <a class="more" href="derivatives.html">Explore derivatives →</a>
+  </section>
+
+  <section style="--tc: var(--t3)">
+    <p class="tag">Big idea 3 · Integrals</p>
+    <h2>Adding up the pieces</h2>
+    <p>How much space is under this curvy line? Fill it with rectangles and add them up. Try using more rectangles.</p>
+    <div class="demo" data-demo="rects"></div>
+    <p>Thinner rectangles get closer to the real answer. Adding up lots of tiny pieces is called an <b>integral</b>.</p>
+    <a class="more" href="integrals.html">Explore integrals →</a>
+  </section>
+
+  <section style="--tc: var(--t4)">
+    <p class="tag">Big idea 4 · The Big Connection</p>
+    <h2>Speed and distance team up</h2>
+    <p>Press Play, then change the car's speed while it drives. Watch the green area under the speed graph.</p>
+    <div class="demo" data-demo="car"></div>
+    <p>The green area is exactly how far the car went! Steepness and area are opposites that undo each other. This is the most important idea in calculus.</p>
+    <a class="more" href="connection.html">Explore the big connection →</a>
+  </section>
+</main>
+<script src="demos.js"></script>
+</body>
+</html>
